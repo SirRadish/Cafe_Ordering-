@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kape & Crumbs | Pre-Order Pickup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Kape & Crumbs</h1>
+        <p class="subtitle">Skip the line — customize & pre-order your coffee and pastries</p>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle dark mode">
+      </button>
+    </header>
+
+    <main>
+      <form id="orderForm" class="card" novalidate>
+        <h2>1. Quick Menu</h2>
+        <div class="menu-grid" id="quickMenu">
+          <button type="button" class="menu-card" data-item="Spanish Latte">
+            <span class="menu-title">Spanish Latte</span>
+            <span class="menu-desc">Espresso + sweetened milk</span>
+            <span class="menu-price">₱145</span>
+          </button>
+          <button type="button" class="menu-card" data-item="Caramel Macchiato">
+            <span class="menu-title">Caramel Macchiato</span>
+            <span class="menu-desc">Vanilla & espresso & caramel</span>
+            <span class="menu-price">₱155</span>
+          </button>
+          <button type="button" class="menu-card" data-item="Barako Cold Brew">
+            <span class="menu-title">Barako Brew</span>
+            <span class="menu-desc">Strong Batangas roast</span>
+            <span class="menu-price">₱130</span>
+          </button>
+          <button type="button" class="menu-card" data-item="Cheesy Ensaymada">
+            <span class="menu-title">Cheesy Ensaymada</span>
+            <span class="menu-desc">Soft brioche, butter & cheese</span>
+            <span class="menu-price">₱85</span>
+          </button>
+          <button type="button" class="menu-card" data-item="Ube Pandesal (Box of 4)">
+            <span class="menu-title">Ube & Cheese Pandesal (4 pcs)</span>
+            <span class="menu-desc">Ube  & melted cheese filling</span>
+            <span class="menu-price">₱120</span>
+          </button>
+        </div>
+
+        <h2>2. Build Your Order</h2>
+        <div class="item-builder">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemSelect">Item</label>
+              <select id="itemSelect">
+                <option value="Spanish Latte" data-price="145" data-type="drink">Spanish Latte — ₱145</option>
+                <option value="Caramel Macchiato" data-price="155" data-type="drink">Caramel Macchiato — ₱155</option>
+                <option value="Barako Cold Brew" data-price="130" data-type="drink">Barako Cold Brew — ₱130</option>
+                <option value="Cheesy Ensaymada" data-price="85" data-type="pastry">Cheesy Ensaymada — ₱85</option>
+                <option value="Ube Pandesal (Box of 4)" data-price="120" data-type="pastry">Ube Pandesal (Box of 4) — ₱120</option>
+              </select>
+            </div>
+
+            <div class="form-group quantity-group">
+              <label for="quantity">Qty</label>
+              <input type="number" id="quantity" min="1" max="20" value="1" />
+            </div>
+          </div>
+
+          <div id="drinkOptions" class="form-row options-row">
+            <div class="form-group">
+              <label>Temperature</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="temp" value="Iced" checked /> Iced</label>
+                <label class="radio-pill"><input type="radio" name="temp" value="Hot" /> Hot</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Size</label>
+              <div class="radio-group">
+                <label class="radio-pill"><input type="radio" name="size" value="Regular" data-extra="0" checked /> Regular</label>
+                <label class="radio-pill"><input type="radio" name="size" value="Large" data-extra="20" /> Large (+₱20)</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="addItemBtn" class="btn-outline">+ Add Item to Order</button>
+        </div>
+
+        <div class="cart-section">
+          <div class="cart-header">
+            <span>Order Items (<span id="cartCount">0</span>)</span>
+            <strong id="liveTotal">₱0</strong>
+          </div>
+          <ul id="cartList" class="cart-list">
+            <li class="empty-cart">No items added yet. Select an item above and click "Add Item to Order".</li>
+          </ul>
+          <small id="cartError" class="error-text"></small>
+        </div>
+
+        <h2>3. Pickup Details</h2>
+        <div class="form-group">
+          <label for="customerName">Full Name *</label>
+          <input type="text" id="customerName" placeholder="e.g., John Doe" />
+          <small id="nameError" class="error-text"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="contactInfo">Mobile Number (09XXXXXXXXX) or Email *</label>
+          <input type="text" id="contactInfo" placeholder="e.g., 09171234567 or john@email.com" />
+          <small id="contactError" class="error-text"></small>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="pickupDate">Pickup Date *</label>
+            <input type="date" id="pickupDate" />
+            <small id="dateError" class="error-text"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="pickupTime">Pickup Time *</label>
+            <select id="pickupTime">
+              <option value="">-- Select time --</option>
+              <option value="08:00" data-label="8:00 AM">8:00 AM</option>
+              <option value="09:30" data-label="9:30 AM">9:30 AM</option>
+              <option value="11:00" data-label="11:00 AM">11:00 AM</option>
+              <option value="13:30" data-label="1:30 PM">1:30 PM</option>
+              <option value="15:00" data-label="3:00 PM">3:00 PM</option>
+              <option value="16:30" data-label="4:30 PM">4:30 PM</option>
+              <option value="18:00" data-label="6:00 PM">6:00 PM</option>
+            </select>
+            <small id="timeError" class="error-text"></small>
+          </div>
+        </div>
+        <p id="slotNotice" class="helper-note hidden"></p>
+
+        <div class="form-group">
+          <label for="notes">Special Requests (Optional)</label>
+          <textarea id="notes" rows="2" placeholder="e.g., Less ice, oat milk, warm up pastry"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">Confirm Pre-Order</button>
+      </form>
+
+      <section id="confirmationCard" class="card confirmation hidden">
+        <div class="badge">Order Confirmed</div>
+        <h2>Thank you, <span id="confName"></span>!</h2>
+        <p class="conf-lead">Your pickup request has been logged. Show this receipt at the counter:</p>
+
+        <ul class="summary-list">
+          <li><strong>Order ID:</strong> <span id="confOrderId"></span></li>
+          <li><strong>Contact:</strong> <span id="confContact"></span></li>
+          <li><strong>Items Ordered:</strong> <span id="confItems"></span></li>
+          <li><strong>Pickup Schedule:</strong> <span id="confSchedule"></span></li>
+          <li><strong>Special Notes:</strong> <span id="confNotes"></span></li>
+          <li><strong>Total Amount:</strong> <strong id="confTotal"></strong></li>
+        </ul>
+
+        <button type="button" id="newOrderBtn" class="btn-secondary">Place Another Order</button>
+      </section>
+
+      <section id="historySection" class="card history-card hidden">
+        <div class="history-header">
+          <h3>Recent Pre-Orders</h3>
+          <button type="button" id="clearHistoryBtn" class="text-btn">Clear</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
